@@ -24,3 +24,5 @@ ARUCO_VALID = {
 }
 
 DIR_PATH = "app/images/aruco"
+
+INNER_IDS = {"TL": 2, "TR": 3, "BL": 1, "BR": 0}
