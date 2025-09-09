@@ -35,6 +35,14 @@ class GenerateArucoService:
             raise ValueError(f"Unknown dictionary: {self.dict_name}")
         return cv2.aruco.getPredefinedDictionary(aruco_valid[self.dict_name])
 
+    def get_role_ids(self) -> Dict[str, int]:
+        roles = ["TL", "TR", "BL", "BR"]
+        if len(self.marker_ids) != 4:
+            raise ValueError(
+                "marker_ids must contain exactly 4 elements for TL/TR/BL/BR."
+            )
+        return dict(zip(roles, self.marker_ids))
+
     def generate_marker_image(self, aruco_dict, marker_id: int):
         if hasattr(cv2.aruco, "generateImageMarker"):
             return cv2.aruco.generateImageMarker(aruco_dict, marker_id, self.__size)
