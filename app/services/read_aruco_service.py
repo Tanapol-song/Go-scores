@@ -106,9 +106,10 @@ class ReadArucoService:
                 )
                 matrix = cv2.getPerspectiveTransform(src_pts, dst_pts)
                 warped = cv2.warpPerspective(frame, matrix, (dst_w, dst_h))
-                cv2.imshow("Warped Board", warped)
 
+                yield warped
             cv2.imshow("Board inner-quad (TL/TR/BR/BL)", frame)
+
             if cv2.waitKey(1) & 0xFF == ord("q"):
                 break
 
