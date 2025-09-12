@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Go Score App</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <layout class="QHBoxLayout" name="headerLayout">
+      <item>
+       <layout class="QVBoxLayout" name="blackLayout">
+        <item>
+         <widget class="QLabel" name="blackLabelTitle">
+          <property name="styleSheet">
+           <string notr="true">font-weight: bold; font-size: 16pt;</string>
+          </property>
+          <property name="text">
+           <string>Black Stone</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="blackScore">
+          <property name="styleSheet">
+           <string notr="true">font-size: 28pt; color: white; border: 2px solid gray; padding: 5px;</string>
+          </property>
+          <property name="text">
+           <string>0</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="vsLayout">
+        <item>
+         <widget class="QLabel" name="vsLabel">
+          <property name="styleSheet">
+           <string notr="true">font-size: 20pt; font-weight: bold; color: darkred;</string>
+          </property>
+          <property name="text">
+           <string>⚔ VS ⚔</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="timeDisplay">
+          <property name="styleSheet">
+           <string notr="true">font-size: 18pt; color: white; border: 1px solid gray; padding: 3px;</string>
+          </property>
+          <property name="text">
+           <string>00:00</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="whiteLayout">
+        <item>
+         <widget class="QLabel" name="whiteLabelTitle">
+          <property name="styleSheet">
+           <string notr="true">font-weight: bold; font-size: 16pt;</string>
+          </property>
+          <property name="text">
+           <string>White Stone</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="whiteScore">
+          <property name="styleSheet">
+           <string notr="true">font-size: 28pt; color: white; border: 2px solid gray; padding: 5px;</string>
+          </property>
+          <property name="text">
+           <string>0</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QLabel" name="cameraView">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: black; color: white;</string>
+      </property>
+      <property name="text">
+       <string>Camera Stream</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>800</width>
+     <height>33</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>File</string>
+    </property>
+    <widget class="QMenu" name="menuNew">
+     <property name="title">
+      <string>New</string>
+     </property>
+     <addaction name="actionCreate_Marker"/>
+     <addaction name="actionDownload_Marker_PDF"/>
+    </widget>
+    <addaction name="menuNew"/>
+    <addaction name="actionStart"/>
+    <addaction name="actionStop"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuSetting">
+    <property name="title">
+     <string>Setting</string>
+    </property>
+    <widget class="QMenu" name="menuCamera">
+     <property name="title">
+      <string>Camera</string>
+     </property>
+     <addaction name="actionCamera_0"/>
+     <addaction name="actionCamera_4"/>
+     <addaction name="actionCamera_2"/>
+     <addaction name="actionCamera_3"/>
+     <addaction name="actionCamera_5"/>
+    </widget>
+    <widget class="QMenu" name="menuBoard_Size">
+     <property name="title">
+      <string>Board Size</string>
+     </property>
+     <addaction name="actionsize_9x9"/>
+     <addaction name="actionsize_11x11"/>
+     <addaction name="actionsize_13x13"/>
+     <addaction name="actionsize_19x19"/>
+    </widget>
+    <widget class="QMenu" name="menuScores">
+     <property name="title">
+      <string>Scores</string>
+     </property>
+     <addaction name="actionBlack_Stone"/>
+     <addaction name="actionWhite_Stone"/>
+    </widget>
+    <widget class="QMenu" name="menuTimer_2">
+     <property name="title">
+      <string>Timer</string>
+     </property>
+     <addaction name="actionStart_timer"/>
+     <addaction name="actionReset_Timer"/>
+    </widget>
+    <addaction name="menuCamera"/>
+    <addaction name="menuBoard_Size"/>
+    <addaction name="menuScores"/>
+    <addaction name="menuTimer_2"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuSetting"/>
+  </widget>
+  <action name="actionExit">
+   <property name="text">
+    <string>Exit</string>
+   </property>
+  </action>
+  <action name="actionStart">
+   <property name="text">
+    <string>Start Game</string>
+   </property>
+  </action>
+  <action name="actionCamera_0">
+   <property name="text">
+    <string>Camera 0</string>
+   </property>
+  </action>
+  <action name="actionCamera_4">
+   <property name="text">
+    <string>Camera 1</string>
+   </property>
+  </action>
+  <action name="actionCamera_2">
+   <property name="text">
+    <string>Camera 2</string>
+   </property>
+  </action>
+  <action name="actionCamera_3">
+   <property name="text">
+    <string>Camera 3</string>
+   </property>
+  </action>
+  <action name="actionCamera_5">
+   <property name="text">
+    <string>Camera 4</string>
+   </property>
+  </action>
+  <action name="actionsize_9x9">
+   <property name="text">
+    <string>size 9x9</string>
+   </property>
+  </action>
+  <action name="actionsize_11x11">
+   <property name="text">
+    <string>size 11x11</string>
+   </property>
+  </action>
+  <action name="actionsize_13x13">
+   <property name="text">
+    <string>size 13x13</string>
+   </property>
+  </action>
+  <action name="actionsize_19x19">
+   <property name="text">
+    <string>size 19x19</string>
+   </property>
+  </action>
+  <action name="actionBlack_Stone">
+   <property name="text">
+    <string>Black Stone</string>
+   </property>
+  </action>
+  <action name="actionWhite_Stone">
+   <property name="text">
+    <string>White Stone</string>
+   </property>
+  </action>
+  <action name="actionReset">
+   <property name="text">
+    <string>Reset</string>
+   </property>
+  </action>
+  <action name="actionStart_2">
+   <property name="text">
+    <string>Start</string>
+   </property>
+  </action>
+  <action name="actionStart_timer">
+   <property name="text">
+    <string>Start Timer</string>
+   </property>
+  </action>
+  <action name="actionReset_Timer">
+   <property name="text">
+    <string>Reset Timer</string>
+   </property>
+  </action>
+  <action name="actionCreate_Marker">
+   <property name="text">
+    <string>Create Marker</string>
+   </property>
+  </action>
+  <action name="actionStop">
+   <property name="text">
+    <string>Stop Game</string>
+   </property>
+  </action>
+  <action name="actionDownload_Marker_PDF">
+   <property name="text">
+    <string>Download Marker(PDF)</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
