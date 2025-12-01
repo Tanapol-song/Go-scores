@@ -8,6 +8,9 @@ from services.generate_aruco_service import GenerateArucoService
 from services.read_aruco_service import ReadArucoService
 from services.detection_stone_service import DetectionStoneService
 
+from services.go_board_classifier import GoBoardClassifier
+from services.go_score_service import GoScoreCalculator
+
 
 DICT_NAME = "DICT_4X4_50"
 
@@ -114,33 +117,85 @@ class MainController(QMainWindow, Ui_MainWindow):
         self.elapsed_time = QTime(0, 0, 0)
         self.timeDisplay.setText(self.elapsed_time.toString("mm:ss"))
 
+    # # ===== update frame =====
+    # def update_frame(self):
+    #     ok, frame = self.reader.read_frame()
+    #     if not ok:
+    #         return
+
+    #     # Display to QPixmap
+    #     frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+    #     h, w, ch = frame_rgb.shape
+    #     qimg = QImage(frame_rgb.data, w, h, ch * w, QImage.Format.Format_RGB888)
+    #     self.cameraView.setPixmap(QPixmap.fromImage(qimg))
+
+    #     warped = self.reader.procees_marker(frame)
+    #     if warped is None:
+    #         return
+
+    #     intersections = self.detection.extract_intersections_hough(warped)
+
+    #     # grid = self.detection.classify_stones(warped, intersections, debug=True)
+    #     # self.detection.print_board(grid)
+
+    #     for x, y in intersections:
+    #         cv2.circle(warped, (x, y), radius=4, color=(0, 255, 0), thickness=-1)
+    #     cv2.imshow("Live Warped Board", warped)
+
+    #     size = int(len(intersections) ** 0.5)
+    #     print("size :", size)
+    #     for i in range(size):
+    #         row = intersections[i * size : (i + 1) * size]
+    #         print(f"Row {i}: {row}")
+
     # ===== update frame =====
     def update_frame(self):
         ok, frame = self.reader.read_frame()
         if not ok:
             return
-        
+
         # Display to QPixmap
         frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         h, w, ch = frame_rgb.shape
         qimg = QImage(frame_rgb.data, w, h, ch * w, QImage.Format.Format_RGB888)
         self.cameraView.setPixmap(QPixmap.fromImage(qimg))
 
+        # === detect และ warp กระดาน ===
         warped = self.reader.procees_marker(frame)
         if warped is None:
             return
 
+        # === หา intersections ด้วย Hough ===
         intersections = self.detection.extract_intersections_hough(warped)
+        if not intersections or len(intersections) < 9:
+            return
 
+        # === จัด intersections เป็น row/column ===
+        size = int(len(intersections) ** 0.5)
+        intersections_2d = [
+            intersections[i * size : (i + 1) * size] for i in range(size)
+        ]
+
+        # === Classify สีหมาก ===
+        classifier = GoBoardClassifier(intersections_2d)
+        board = classifier.classify_from_frame(warped)
+
+        print("---- BOARD STATE ----")
+        for row in board:
+            print(row)
+
+        # === (Optional) แสดงคะแนน ===
+        calc = GoScoreCalculator(board)
+        result = calc.calculate_score()
+        print("SCORE:", result)
+
+        # === วาดจุดตัดบนภาพ ===
         for x, y in intersections:
-            cv2.circle(warped, (x, y), radius=4, color=(0, 255, 0), thickness=-1)
+            cv2.circle(warped, (x, y), radius=3, color=(0, 255, 0), thickness=-1)
         cv2.imshow("Live Warped Board", warped)
 
-        size = int(len(intersections) ** 0.5)
-        print("size :", size)
-        for i in range(size):
-            row = intersections[i * size : (i + 1) * size]
-            print(f"Row {i}: {row}")
+        # === Debug แสดงขนาดกระดาน ===
+        print("Board size:", size)
 
     def update_time_display(self):
         self.elapsed_time = self.elapsed_time.addSecs(1)

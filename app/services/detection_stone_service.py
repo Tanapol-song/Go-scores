@@ -74,3 +74,49 @@ class DetectionStoneService:
             cv2.waitKey(0)
 
         return intersections
+
+    def classify_stones(
+        self, warped_img, intersections: List[Tuple[int, int]], debug=False
+    ) -> List[List[str]]:
+        grid = [["." for _ in range(self.board_size)] for _ in range(self.board_size)]
+
+        for j in range(self.board_size):
+            for i in range(self.board_size):
+                x, y = intersections[j * self.board_size + i]
+
+                r = 10
+                x1, y1 = max(0, x - r), max(0, y - r)
+                x2, y2 = min(self.warp_size[0], x + r), min(self.warp_size[1], y + r)
+
+                roi = warped_img[y1:y2, x1:x2]
+                if roi.size == 0:
+                    continue
+
+                gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
+                mean_val = np.mean(gray)
+
+                # threshold เบื้องต้น (ปรับตามสภาพจริง)
+                if mean_val < 80:
+                    grid[j][i] = "B"
+                elif mean_val > 180:
+                    grid[j][i] = "W"
+                else:
+                    grid[j][i] = "."
+
+                if debug:
+                    color = (
+                        (0, 255, 0)
+                        if grid[j][i] == "."
+                        else ((0, 0, 0) if grid[j][i] == "B" else (255, 255, 255))
+                    )
+                    cv2.circle(warped_img, (x, y), 6, color, -1)
+
+        if debug:
+            cv2.imshow("Detected Stones", warped_img)
+            cv2.waitKey(0)
+
+        return grid
+
+    def print_board(self, grid: List[List[str]]):
+        for row in grid:
+            print(" ".join(row))
